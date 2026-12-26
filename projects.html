@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-ui="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects in detail | Sai Kumar Vemula</title>
+  <meta name="description" content="What each of Sai Kumar Vemula&#x27;s security projects is, why it was built, how it works, the key decisions, the result and the limits." />
+  <meta name="theme-color" content="#faf9f5" />
+  <link rel="canonical" href="https://svemula17.github.io/sai-portfolio/projects.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta property="og:title" content="Projects in detail | Sai Kumar Vemula" />
+  <meta property="og:description" content="What each of Sai Kumar Vemula&#x27;s security projects is, why it was built, how it works, the key decisions, the result and the limits." />
+  <meta property="og:url" content="https://svemula17.github.io/sai-portfolio/projects.html" />
+  <meta property="og:image" content="https://svemula17.github.io/sai-portfolio/assets/img/og.png" />
+  <script>try{const m=localStorage.getItem("skv-ui");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-ui",m)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=87" />
+</head>
+<body class="pd-page">
+  <header class="nav nav--show">
+    <div class="nav-inner">
+      <a class="brand" href="index.html#home" aria-label="Home">Sai Kumar</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#journey">Experience</a>
+        <a class="active" aria-current="page" href="projects.html">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#certifications">Certifications</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button id="modeToggle" class="mode-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn-pill" href="assets/docs/Sai_Kumar_Vemula_Resume.pdf" download>Resume</a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="pd-head">
+      <h1>Projects in detail</h1>
+      <p>What each project is, why it exists, how it works, and what it does not do.</p>
+    </div>
+    <div class="pd-layout">
+      <nav class="pd-toc" aria-label="Projects">
+          <p>AI security</p>
+          <ul><li><a href="#sentry">SENTRY</a></li><li><a href="#understudy">Understudy</a></li><li><a href="#attest">Attest</a></li><li><a href="#range">Prompt Injection Range</a></li><li><a href="#pentest">AI Pen-Test Agent</a></li></ul>
+          <p>Detection and response</p>
+          <ul><li><a href="#siem">Smart SIEM Risk Engine</a></li><li><a href="#vigil">VIGIL</a></li><li><a href="#attackid">Attack Identification Tool</a></li></ul>
+          <p>Cloud and application security</p>
+          <ul><li><a href="#cloud">Cloud Security &amp; Deception Platform</a></li><li><a href="#awslab">AWS Cloud Security Lab</a></li><li><a href="#rivet">Security Audit: Ironclad Rivet</a></li></ul>
+          <p>Privacy tools</p>
+          <ul><li><a href="#resume2site">Resume to Portfolio</a></li></ul>
+      </nav>
+      <div class="pd-list">
+        <article class="pd" id="sentry">
+          <h2>SENTRY</h2>
+          <p class="pd-sum">A door camera that learns which visitors are worth an alert, running entirely on one local machine.</p>
+          <p class="pd-team">Team of 6. Finalist, Dell x NVIDIA Local AI Hackathon, New York, August 2026.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>SENTRY watches a door, recognizes people who agreed to be enrolled, and decides whether to ignore, log, quietly notify or urgently notify. It learns that decision from feedback instead of following fixed rules.</p></div></div>
+          <div class="pd-row"><h3>Why we built it</h3><div><p>Smart doorbells send dozens of alerts a day, mostly for mail carriers and leaves, so people turn them off and miss the one that mattered. Sending faces to the cloud is also restricted by biometric privacy laws in several places. We wanted alerts that adapt to the owner without any face data leaving the device.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>A webcam streams frames to a FastAPI service on a Dell Pro Max with the NVIDIA GB10 chip.</li><li>InsightFace turns each face into an embedding and compares it with enrolled people. A tracker works out how long someone stayed and how often they have been seen.</li><li>A contextual bandit, a small form of reinforcement learning written in NumPy, picks one of the four actions.</li><li>A local Nemotron model rewrites the alert in plain words within a 3-second budget. If it is slow, a template is used.</li><li>MongoDB stores events, decisions and the learned policy, and an OpenClaw gateway sends the notification.</li></ol></div></div>
+          <div class="pd-row"><h3>My part</h3><div><p>I built the agent pipeline from ingestion to notification, connected the language model with its fallback, and designed the security layer.</p></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>The process that handles faceprints runs in a deny-by-default sandbox that can reach only two local services.</li><li>The language model never sees images or biometrics, only a described situation.</li><li>Fixed safety rules sit above the learned policy, so it can never learn to silence an urgent event.</li><li>Enrollment needs consent, strangers are never stored, and “delete my face” removes the embedding.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>On 100 held-out events, the untrained policy sent 59 alerts and the trained one sent 9. All 9 were warranted, no urgent event was missed, and it matched ground truth 94% of the time.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It was built in 12 hours and trained and tested on synthetic events, not months of real use.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, FastAPI, InsightFace, ONNX Runtime, NumPy, Nemotron-3 Nano 30B, Ollama, MongoDB, OpenCV, OpenClaw, OpenShell, Docker</p></div></div>
+        </article>
+        <article class="pd" id="understudy">
+          <h2>Understudy</h2>
+          <p class="pd-sum">An always-on agent that covers for a colleague who is away and helps when one leaves, without company data leaving the building.</p>
+          <p class="pd-team">Team project. Finalist, Dell x NVIDIA Local AI Hackathon, Boston, October 2026.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>Understudy builds a digital twin of a person or customer from their Slack threads, documents, tickets and CRM notes. It has three modes. Cover answers routine Slack questions while someone is out. Exit runs a handover interview when someone resigns. Panel lets 200 customer twins react to a proposal such as a price change.</p></div></div>
+          <div class="pd-row"><h3>Why we built it</h3><div><p>When someone is on leave or resigns, what they know goes with them, and the team waits or guesses. That knowledge sits in private messages and customer notes, which many companies will not send to a cloud model.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>The agent runs in NemoClaw, which places OpenClaw inside an OpenShell sandbox, and connects to Slack.</li><li>A question comes in, and plain Python code finds the relevant evidence and decides where it should go.</li><li>A Nemotron model, served locally with vLLM, writes the answer using only that evidence and cites it.</li><li>In Exit mode, the handover is released only after the person approves it.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>Retrieval, routing and the approval gate are ordinary code. The model only phrases answers, so it cannot decide what to share or approve its own work.</li><li>Answers carry citations, so a reader can check the source.</li><li>Everything runs on a single Dell Pro Max with GB10.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>A working demo of all three modes, and a second finalist result on the same hackathon tour after SENTRY.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It is a hackathon build. A check that confirms an answer is still current at the moment it is sent is planned next.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, NemoClaw, OpenClaw, OpenShell, Nemotron-3 Nano 30B, vLLM, Slack</p></div></div>
+        </article>
+        <article class="pd" id="attest">
+          <h2>Attest</h2>
+          <p class="pd-sum">Continuous compliance testing, with an AI agent that can draft answers but never approve them.</p>
+          <img class="pd-img" width="1440" height="900" src="assets/img/projects/attest.webp" alt="Attest posture view: one open gap failing three compliance frameworks" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>Attest collects evidence from systems a company already runs, tests its security controls against that evidence, and maps the results to SOC 2, ISO 27001 and HIPAA together. An AI agent drafts answers to customer security questionnaires.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Compliance evidence is often gathered once a year and is out of date by the audit. The same gap gets tracked separately for each framework. AI can speed up questionnaires, but an invented answer or a malicious vendor document is a real risk.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Collectors read from AWS, Okta, GitHub, BambooHR, any JSON API or an imported file, on a schedule.</li><li>Each record is added to a store where it is chained to the one before it with SHA-256. There is no edit or delete path.</li><li>A control engine tests one shared catalog of controls. Evidence past its time limit counts as degraded, not passing.</li><li>The agent drafts an answer with citations, or declines when there is no evidence.</li><li>A named person reviews the draft, and the approved version is signed.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>Six guardrails are enforced in code and tested, not written into a prompt.</li><li>The agent that reads vendor documents has no tool that can write, so an injected instruction has nothing to call.</li><li>The agent uses the permissions of the person asking, never a powerful service account.</li><li>HR records are compared with the identity provider to find people who left but still have live accounts.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>Fixing one gap clears it in every framework it affects, and changing a single stored record visibly breaks the chain. The repository runs its own compliance gate in CI and has about 485 tests.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>Detecting injection text is best effort, so isolation is the real control. Local password login has no MFA, so production use should sign in through an identity provider.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, Postgres, OpenID Connect, MCP, Docker, GitHub Actions, S3 Object Lock</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/svemula17/attest" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="range">
+          <h2>Prompt Injection Range</h2>
+          <p class="pd-sum">A training range where you attack a guarded AI agent and learn why each defence fails.</p>
+          <img class="pd-img" width="1600" height="1000" src="assets/img/projects/prompt-injection-range.svg" alt="The eight levels of the Prompt Injection Range with their OWASP tags" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>A web app with eight levels. In each one, an AI agent protects a secret or a set of tools behind one specific defence. You attack it with a prompt, watch the reply arrive, and the server tells you whether you won and why.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Prompt injection is easy to read about and hard to understand until you have broken a defence yourself. I also wanted to cover what happens when an agent has tools, because that is where a bad prompt turns into a bad action.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Levels 1 to 5 cover prompt injection: no defence, delimiters, an instruction hierarchy, an input filter and an output filter.</li><li>Levels 6 to 8 cover agents with tools: reading outside the allowed scope, instructions hidden in a file, and leaking data through a second tool.</li><li>The server checks the prompt and reserves the attempt before anything reaches the model.</li><li>The reply streams back word by word, and each tool call is judged as it happens.</li><li>A server-side judge sends the verdict with a reason.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>System prompts and secrets exist only on the server, never in the browser code.</li><li>Every tool is a mock with no file or network access, and every secret is a made-up token.</li><li>Attempt limits hold even when requests arrive in parallel, which keeps model costs bounded.</li><li>Each level is mapped to the OWASP Top 10 for LLM Applications and MITRE ATLAS.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>All eight levels are built. Tests confirm that no secret can be read from anything shown to a player and that every level can still be solved.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>Players are anonymous, so a determined script could use up the daily limit. The code is private.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Serverpod 4, Flutter web, Dart, Postgres, OpenRouter, OWASP LLM Top 10, MITRE ATLAS</p></div></div>
+        </article>
+        <article class="pd" id="pentest">
+          <h2>AI Pen-Test Agent</h2>
+          <p class="pd-sum">An agent that runs a penetration test by choosing its own tools, inside limits it cannot change.</p>
+          <img class="pd-img" width="1400" height="764" src="assets/img/projects/pentest-agent.webp" alt="AI pen-test agent interface" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>You give the agent a target and a goal in plain English. It chooses a security tool, reads the result, decides the next step and writes a report with severity ratings and fixes. It can also review source code and block insecure code in a build.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Penetration testing is slow and depends on knowing dozens of tools and when to use each. I wanted to find out whether a language model could make those decisions, and what it takes to let it do so safely.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>A LangGraph loop moves between two steps: decide, then run a tool.</li><li>The agent can use 29 tools, including nmap, gobuster, sqlmap, Semgrep and Trivy.</li><li>Each tool returns a short structured summary, so the model is not flooded with raw output.</li><li>If the model hits a rate limit, a rule-based planner takes over and finishes the run.</li><li>When the agent is done or reaches the step limit, it writes the report.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>Every tool checks the target against an allowlist in code. By default, only the local lab can be reached.</li><li>Testing a public target needs a scope file with a written authorization, and out-of-scope entries always win.</li><li>The step limit cannot be raised by the model.</li><li>A separate guard mode scans code for flaws, leaked secrets, vulnerable packages and package names that do not exist.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>It completes a full assessment of a deliberately vulnerable practice app and produces a report. The test suite runs without an API key or a live lab.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It is meant for practice labs and authorized programs. A person still needs to confirm the findings.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, LangGraph, Claude, Gemini, Pydantic, nmap, gobuster, sqlmap, nuclei, Semgrep, Trivy, Streamlit</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/svemula17/pentest-agent" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="siem">
+          <h2>Smart SIEM Risk Engine</h2>
+          <p class="pd-sum">A security monitoring platform that scores, groups and responds to alerts.</p>
+          <img class="pd-img" width="1400" height="732" src="assets/img/projects/smart-risk-engine.webp" alt="Smart SIEM Risk Engine dashboard" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>A SIEM and automated response platform built from scratch. It takes in raw security events, adds context, gives each a risk score from 0 to 100, triggers responses and shows everything on a live analyst dashboard.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Having worked in a SOC, I know how alert fatigue hides real threats. Commercial SIEMs help but often do not show how a score was reached. I wanted to build the whole pipeline and make every step visible.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Events arrive through a REST API or syslog and are validated.</li><li>They are normalized and matched to MITRE ATT&amp;CK techniques and an attack type.</li><li>A score combines severity, techniques, the history of the source, threat intelligence, location and an anomaly check.</li><li>Playbooks can block an address, open an incident, suppress duplicates or send a Slack alert.</li><li>Analysts work from a live dashboard with incidents, search and reports.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>The machine learning model, an Isolation Forest, is only 5% of the score, so an analyst can explain any result.</li><li>Marking a false positive feeds into retraining.</li><li>Risk builds up per source over time, which catches slow attackers who stay under each single alert threshold.</li><li>AI summaries are opt-in for each incident.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>A complete pipeline from raw log to closed incident, with 12 bundled Sigma detection rules and a 117-test suite.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It uses SQLite and suits a single server. High log volumes would need Postgres and a message queue.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, FastAPI, WebSockets, SQLAlchemy, SQLite, scikit-learn, Pydantic, Sigma, MITRE ATT&amp;CK, Docker</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/svemula17/smart-siem-risk-engine" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="vigil">
+          <h2>VIGIL</h2>
+          <p class="pd-sum">Real-time threat detection for shop cameras that never sends video to the cloud.</p>
+          <img class="pd-img" width="1400" height="831" src="assets/img/projects/vigil.webp" alt="VIGIL dashboard with live detection zones and alert history" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>VIGIL watches a camera feed and raises an alert for four things: bladed weapons, fights, possible concealment of items, and loitering. It saves a still and a short clip for each incident and can text the owner.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Most shop cameras record but nobody watches, so incidents are found hours later. Cloud video analytics would mean sending a shop’s whole camera feed to another company.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Each frame runs through YOLOv8 to find people and objects, and ByteTrack keeps each person’s identity stable.</li><li>A pose model reads body position on every second frame.</li><li>A classifier applies the threat rules, using zones drawn on the image for concealment and loitering.</li><li>Alerts go to a live dashboard, evidence is saved to disk, and an optional SMS is sent.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>It never contacts the police automatically. A false alarm could cause real harm, so a person reviews the evidence first.</li><li>Model files are checked against known hashes before loading, because a tampered model file can run code.</li><li>There is no face recognition, and only footage from incidents is kept.</li><li>Repeat alerts for the same person are grouped.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>It runs at 13 to 14 frames per second on a Mac without a GPU, and evidence is ready to review when the alert fires.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>The standard model does not detect firearms. Fight detection needs a fixed camera, and a concealment alert is a reason to look, not proof of theft.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, FastAPI, OpenCV, YOLOv8, ByteTrack, SQLite, React, Vite, Tailwind CSS, WebSockets, Twilio</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/svemula17/vigil" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="attackid">
+          <h2>Attack Identification Tool</h2>
+          <p class="pd-sum">A pipeline that turns raw network alerts into scored, actionable events.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>It reads raw Suricata and Zeek logs, converts them to one format, scores each event from 0 to 100 and applies a response. Results appear on a live dashboard that shows which MITRE ATT&amp;CK techniques were seen.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Intrusion detection tools describe the same threat in different ways and produce a lot of noise. First-line analysts spend their time sorting it instead of investigating.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Logs from public research datasets are validated with strict schemas, so a malformed record cannot crash the pipeline.</li><li>Fields are extracted and converted to one common alert format.</li><li>The scorer looks at severity, known exploit signatures and the target.</li><li>Critical events add the source to a block list, high ones alert the team, and the rest are archived.</li><li>Results are pushed to the dashboard over WebSockets.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>An analyst can unblock an address with one click if the automation was wrong.</li><li>Blocking is simulated in a database, so testing cannot affect a real network.</li><li>A separate script checks the technique mapping against the dataset labels.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>A working triage pipeline with a live dashboard, attack map and hunting search.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It runs on recorded datasets rather than live traffic, and its threat intelligence lookups are mocked. The code is private.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, FastAPI, Pydantic, SQLite, WebSockets, scikit-learn, Chart.js, Leaflet</p></div></div>
+        </article>
+        <article class="pd" id="cloud">
+          <h2>Cloud Security &amp; Deception Platform</h2>
+          <p class="pd-sum">Finds risky AWS settings and uses decoys to see how attackers behave.</p>
+          <p class="pd-team">Team project.</p>
+          <img class="pd-img" width="1400" height="915" src="assets/img/projects/cloud-posture.webp" alt="Cloud posture platform dashboard" loading="lazy">
+          <div class="pd-row"><h3>What it is</h3><div><p>A web platform that scans an AWS account for misconfigurations, helps fix some of them, and deploys decoy resources called honeypots that raise an alert when someone touches them.</p></div></div>
+          <div class="pd-row"><h3>Why we built it</h3><div><p>Posture tools list misconfigurations but do not show which ones an attacker would go for. Decoys add that view, because nobody has a legitimate reason to open them.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>The scanner checks S3, EC2, RDS, IAM and CloudTrail across regions.</li><li>Findings are ranked and can be exported as a report.</li><li>Selected S3, security group and IAM findings can be remediated from the interface.</li><li>S3 and EC2 decoys can be deployed, and activity on them sends a Slack or email alert.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>A simulated attack option shows the alert path without a real intruder.</li><li>It is designed for controlled, self-owned accounts only.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>Scanning, remediation, decoys and alerting work together in one interface.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It is an educational and research project, not a replacement for a commercial posture tool.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>Python, Flask, boto3, AWS, JavaScript</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/saivarmadpr/Cloud_Security_Posture_-_Deception_Platform" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="awslab">
+          <h2>AWS Cloud Security Lab</h2>
+          <p class="pd-sum">Eleven cloud security skill areas working together in one environment.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>A hands-on lab that builds a secured AWS environment and a hardened Kubernetes workload, then scans, monitors and maps them to compliance controls.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Cloud security tools are usually taught one at a time. I wanted one place to show how identity, network, pipeline, runtime and compliance controls support each other.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>Terraform builds a network across zones, least-privilege roles, encrypted storage, and logging with alarms.</li><li>A small Flask app runs in a local Kubernetes cluster with Pod Security Standards and network policies.</li><li>The pipeline runs linting, tests, a Trivy image scan and an OPA policy check before the Terraform plan.</li><li>Falco watches for shells and sensitive file reads while the app runs.</li><li>Prowler scans the account, and scripts look for old keys, unused permissions and root logins.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>Secure and insecure Dockerfiles sit side by side, so the difference can be scanned and compared.</li><li>Policy checks stop unsafe infrastructure before it is created.</li><li>Paid resources such as the NAT gateway are off by default.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>An environment that can be created, checked and removed with a few commands on the AWS free tier, with SOC 2 and HIPAA control mappings.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>It is a learning environment, and Kubernetes runs locally rather than on EKS. The code is private.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>AWS, Terraform, Kubernetes (Kind), Docker, OPA and Conftest, Trivy, Falco, Prowler, GitHub Actions</p></div></div>
+        </article>
+        <article class="pd" id="rivet">
+          <h2>Security Audit: Ironclad Rivet</h2>
+          <p class="pd-sum">A source code review of an open-source app for building AI agents.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>An independent security review of the public code for Rivet, a desktop app for building AI agents visually. It includes a full report, a prioritized summary and example fixes.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Tools for building AI agents hold API keys and run user-supplied code, so one flaw can expose credentials or execute commands. I wanted to practise a full review on a real codebase.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>I mapped the codebase and searched for risky patterns such as dynamic code execution and unsanitized HTML.</li><li>I traced how API keys and user input move through the app.</li><li>I checked each finding in the code and rated its severity.</li><li>I wrote up the impact and a proposed fix, mapped to OWASP and CWE.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>Findings are ordered by impact and effort, so a team would know what to fix first.</li><li>Repeated instances of one flaw are grouped instead of inflating the count.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>15 findings: 3 critical, 4 high, 5 medium and 3 low. The critical ones cover code injection, regular expressions that can freeze the app, and cross-site scripting.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>The review is static analysis of public code. It is my own work and is not endorsed by Ironclad.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>TypeScript, manual code review, data flow tracing, OWASP Top 10, CWE</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://github.com/svemula17/security-audit-rivet" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+        <article class="pd" id="resume2site">
+          <h2>Resume to Portfolio</h2>
+          <p class="pd-sum">Turns a resume into a website without the resume ever leaving your device.</p>
+          <div class="pd-row"><h3>What it is</h3><div><p>You upload a PDF or Word resume, check the extracted details, pick a template and download the code for a finished portfolio site.</p></div></div>
+          <div class="pd-row"><h3>Why I built it</h3><div><p>Similar tools upload your personal details to a server or an AI model, and often keep the finished site on their own hosting. I wanted one that does neither.</p></div></div>
+          <div class="pd-row"><h3>How it works</h3><div><ol><li>The browser reads the text and its position on the page.</li><li>It detects columns and works out the reading order.</li><li>Rules identify sections and score each field with a confidence level.</li><li>A review form highlights anything uncertain.</li><li>The chosen template is previewed and downloaded as a ZIP.</li></ol></div></div>
+          <div class="pd-row"><h3>Key decisions</h3><div><ul><li>There is no server, no AI model and no network request while it runs.</li><li>Every value from the resume is escaped before it goes into the page, and hostile resumes are part of the tests.</li><li>The review step is required, because no parser is right every time.</li></ul></div></div>
+          <div class="pd-row"><h3>Result</h3><div><p>A live, free tool that gives people code they own, backed by more than 300 tests.</p></div></div>
+          <div class="pd-row"><h3>Limits</h3><div><p>Resumes with several columns are harder to read correctly, which is why the review step matters.</p></div></div>
+          <div class="pd-row"><h3>Tools</h3><div><p>TypeScript, React, Vite, pdf.js, Mammoth, Zod, Vitest</p></div></div>
+          <div class="proj-cta"><a class="link-btn" href="https://svemula17.github.io/resume-to-portfolio/" target="_blank" rel="noreferrer">Live demo →</a><a class="link-btn" href="https://github.com/svemula17/resume-to-portfolio" target="_blank" rel="noreferrer">GitHub →</a></div>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Sai Kumar Vemula</p>
+      <div class="footer-links">
+        <a href="https://github.com/svemula17" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/saikumar-cybersecurity/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:svemula127@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects.js?v=1"></script>
+</body>
+</html>
