@@ -170,6 +170,7 @@
           <div class="pd-row"><h3>What it is</h3><div><p>A web platform that scans an AWS account for misconfigurations, helps fix some of them, and deploys decoy resources called honeypots that raise an alert when someone touches them.</p></div></div>
           <div class="pd-row"><h3>Why we built it</h3><div><p>Posture tools list misconfigurations but do not show which ones an attacker would go for. Decoys add that view, because nobody has a legitimate reason to open them.</p></div></div>
           <div class="pd-row"><h3>How it works</h3><div><ol><li>The scanner checks S3, EC2, RDS, IAM and CloudTrail across regions.</li><li>Findings are ranked and can be exported as a report.</li><li>Selected S3, security group and IAM findings can be remediated from the interface.</li><li>S3 and EC2 decoys can be deployed, and activity on them sends a Slack or email alert.</li></ol></div></div>
+          <div class="pd-row"><h3>My part</h3><div><p>I handled the cloud security and the platform architecture, end to end.</p></div></div>
           <div class="pd-row"><h3>Key decisions</h3><div><ul><li>A simulated attack option shows the alert path without a real intruder.</li><li>It is designed for controlled, self-owned accounts only.</li></ul></div></div>
           <div class="pd-row"><h3>Result</h3><div><p>Scanning, remediation, decoys and alerting work together in one interface.</p></div></div>
           <div class="pd-row"><h3>Limits</h3><div><p>It is an educational and research project, not a replacement for a commercial posture tool.</p></div></div>
