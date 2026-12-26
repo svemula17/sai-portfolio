@@ -30,7 +30,7 @@
   <!-- Swiper — recommendations carousel -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
-  <link rel="stylesheet" href="style.css?v=85" />
+  <link rel="stylesheet" href="style.css?v=86" />
 </head>
 
 <body>
@@ -129,7 +129,7 @@
             <p>
               I started in a SOC in regulated financial services (Splunk, QRadar, incident
               response), then moved into cloud security and DevSecOps. I also research and build
-              AI agent security: published MCP security research, autonomous agents with scoped
+              AI agent security: threat modeling and red teaming, autonomous agents with scoped
               tool permissions and human approval gates, and the security layer for an on-device
               agent that reached the finals of the Dell x NVIDIA Local AI Hackathon. Active
               HackerOne bug bounty researcher and founder of ZHASK, an early-stage cybersecurity
@@ -220,7 +220,7 @@
                             <li>Run vulnerability management end to end and lead STRIDE threat modeling, security architecture reviews, and secure code reviews with developer-facing fix guidance.</li>
                             <li>Harden AWS and Kubernetes (EKS) with GuardDuty, Security Hub, Config, Inspector, and Lambda auto-remediation (CIS Benchmarks, 95%+ compliance); 70% fewer wildcard IAM policies, secrets in Vault and AWS Secrets Manager.</li>
                             <li>Build detections and dashboards over CloudTrail, GuardDuty, VPC flow logs, and ELK; on-call incident response with blameless post-incident reviews; SOC 2 and ISO 27001 controls with automated evidence (audit prep down 40%).</li>
-                            <li>Alongside this role, research and publish AI security work ("MCP Security: The Attack Surface You Didn't Know You Had") and threat model AI agents against the OWASP Top 10 for LLM Applications and MITRE ATLAS.</li>
+                            <li>Threat model and red-team AI agents against the OWASP Top 10 for LLM Applications and MITRE ATLAS.</li>
                           </ul>
                         </div>
                       </article>
@@ -257,7 +257,7 @@
                         <div class="os-body">
                           <div class="os-winhead">
                             <p class="os-role">Cybersecurity Engineer</p>
-                            <p class="os-dates">Jan 2021 – Feb 2023 · NSEIT (Deloitte SOC) · Mumbai, India</p>
+                            <p class="os-dates">Jan 2021 – Feb 2023 · NSEIT · Mumbai, India</p>
                           </div>
                           <div class="os-chips">
                             <span class="os-chip"><b>100K+</b> daily events</span>
@@ -340,21 +340,38 @@
               </div>
             </article>
 
-            <article class="proj-slide" data-case-key="siem">
+            <article class="proj-slide" data-case-key="attest">
               <div class="proj-text">
-                <p class="eyebrow">SIEM / SOAR</p>
-                <h3>Smart SIEM Risk Engine</h3>
-                <p>A full-stack SIEM + SOAR platform built from scratch: raw security events are ingested, normalized to a common schema, scored for risk, and either stored or acted on automatically — then streamed to a live analyst dashboard over WebSockets. A Random Forest engine classifies threats and prioritizes alerts, findings map to MITRE ATT&amp;CK, and high-risk sources trigger automated perimeter blocks. Commercial tools solve alert fatigue at heavy licensing cost; this reproduces the core triage loop end to end, with GeoIP visualization and downloadable incident reports.</p>
+                <p class="eyebrow">AI Governance / Compliance Automation</p>
+                <h3>Attest: Continuous Compliance with a Governed AI Agent</h3>
+                <p>Tests security controls continuously and maps one control catalog to SOC 2, ISO 27001 and HIPAA at once, so a single gap shows up in every framework it breaks. Evidence is SHA-256 hash-chained, and stale evidence never counts as passing. The AI agent can only draft answers it can cite, reads vendor documents with no write-capable tools, and a named human signs anything that leaves.</p>
                 <ul class="proj-tags">
-                  <li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>WebSockets</li><li>MITRE ATT&amp;CK</li>
+                  <li>Python</li><li>Postgres</li><li>OIDC</li><li>MCP</li><li>SOC 2</li><li>ISO 27001</li><li>HIPAA</li>
                 </ul>
                 <div class="proj-cta">
-                  <button class="link-btn" type="button" data-case="siem">Case study →</button>
-                  <a class="link-btn" href="https://github.com/svemula17/smart-siem-risk-engine" target="_blank" rel="noreferrer">GitHub →</a>
+                  <button class="link-btn" type="button" data-case="attest">Case study →</button>
+                  <a class="link-btn" href="https://github.com/svemula17/attest" target="_blank" rel="noreferrer">GitHub →</a>
                 </div>
               </div>
               <div class="proj-visual">
-                <img width="1400" height="732" src="assets/img/projects/smart-risk-engine.webp" alt="Smart SIEM Risk Engine dashboard" loading="lazy">
+                <img width="1440" height="900" src="assets/img/projects/attest.webp" alt="Attest posture view: one open gap failing three compliance frameworks" loading="lazy">
+              </div>
+            </article>
+
+            <article class="proj-slide" data-case-key="range">
+              <div class="proj-text">
+                <p class="eyebrow">AI Red Teaming / LLM Security</p>
+                <h3>Prompt Injection Range</h3>
+                <p>A browser-based training range where you try to break a guarded AI agent. Eight levels each protect a secret or a set of tools behind one specific defence: five cover prompt injection, and three cover agent security, including indirect injection and tool misuse. The server judges every attack and explains why it worked. Mapped to the OWASP LLM Top 10 and MITRE ATLAS, with synthetic secrets and mock tools that execute nothing.</p>
+                <ul class="proj-tags">
+                  <li>Serverpod</li><li>Flutter web</li><li>Dart</li><li>Postgres</li><li>OWASP LLM Top 10</li><li>MITRE ATLAS</li>
+                </ul>
+                <div class="proj-cta">
+                  <button class="link-btn" type="button" data-case="range">Case study →</button>
+                </div>
+              </div>
+              <div class="proj-visual proj-visual--art">
+                <img width="1600" height="1000" src="assets/img/projects/prompt-injection-range.svg" alt="The eight levels of the Prompt Injection Range with their OWASP LLM Top 10 tags" loading="lazy">
               </div>
             </article>
 
@@ -376,47 +393,24 @@
               </div>
             </article>
 
-            <article class="proj-slide" data-case-key="cloud">
+            <article class="proj-slide" data-case-key="siem">
               <div class="proj-text">
-                <p class="eyebrow">Cloud Security</p>
-                <h3>Cloud Security &amp; Deception Platform</h3>
-                <p>AI-driven cloud security platform for CSPM, detecting misconfigurations across AWS services (IAM, S3, EC2). Performs cloud risk assessment and threat modeling mapped to MITRE ATT&amp;CK and CIS Benchmarks. Implements deception technology (honeypots) and real-time alerting to improve threat detection, incident response, and MTTD/MTTR. The deception layer is the point: honeypots planted across the estate turn an attacker's own reconnaissance into signal, showing which services get probed first and how lateral movement actually unfolds — detail that posture scanning alone never surfaces.</p>
+                <p class="eyebrow">SIEM / SOAR</p>
+                <h3>Smart SIEM Risk Engine</h3>
+                <p>A full-stack SIEM + SOAR platform built from scratch: raw security events are ingested, normalized to a common schema, scored for risk, and either stored or acted on automatically — then streamed to a live analyst dashboard over WebSockets. An Isolation Forest model flags anomalies to help prioritize alerts, findings map to MITRE ATT&amp;CK, and high-risk sources trigger automated perimeter blocks. Commercial tools solve alert fatigue at heavy licensing cost; this reproduces the core triage loop end to end, with GeoIP visualization and downloadable incident reports.</p>
                 <ul class="proj-tags">
-                  <li>Python</li><li>AWS</li><li>TensorFlow</li><li>Scikit-learn</li><li>Terraform</li>
+                  <li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>WebSockets</li><li>MITRE ATT&amp;CK</li>
                 </ul>
                 <div class="proj-cta">
-                  <button class="link-btn" type="button" data-case="cloud">Case study →</button>
-                  <a class="link-btn" href="https://github.com/saivarmadpr/Cloud_Security_Posture_-_Deception_Platform" target="_blank" rel="noreferrer">GitHub →</a>
+                  <button class="link-btn" type="button" data-case="siem">Case study →</button>
+                  <a class="link-btn" href="https://github.com/svemula17/smart-siem-risk-engine" target="_blank" rel="noreferrer">GitHub →</a>
                 </div>
               </div>
               <div class="proj-visual">
-                <img width="1400" height="915" src="assets/img/projects/cloud-posture.webp" alt="Cloud posture platform screenshot" loading="lazy">
+                <img width="1400" height="732" src="assets/img/projects/smart-risk-engine.webp" alt="Smart SIEM Risk Engine dashboard" loading="lazy">
               </div>
             </article>
 
-            <article class="proj-slide" data-case-key="attackid">
-              <div class="proj-text">
-                <p class="eyebrow">Detection Engineering</p>
-                <h3>Attack Identification Tool</h3>
-                <p>A SIEM pipeline that ingests raw IDS/IPS logs (Suricata, Zeek), normalizes them through strict Pydantic validation, applies heuristic risk scoring (0–100) across severity, exploitability, and target dimensions, and triggers automated playbook responses — blocking critical IPs, flagging medium threats, and archiving low-risk events. Streams results to a real-time glassmorphism dashboard via WebSockets. Built for the Suricata and Zeek telemetry that buries SOC analysts: events are normalized, scored heuristically for true risk, and only verified high-confidence threats reach a human — the perimeter answers the rest autonomously, so the queue an analyst opens is already the one that matters.</p>
-                <ul class="proj-tags">
-                  <li>Python</li><li>FastAPI</li><li>SQLite</li><li>WebSockets</li><li>MITRE ATT&amp;CK</li>
-                </ul>
-                <div class="proj-cta">
-                  <button class="link-btn" type="button" data-case="attackid">Case study →</button>
-                  <a class="link-btn" href="https://github.com/svemula17/attack_identification_tool" target="_blank" rel="noreferrer">GitHub →</a>
-                </div>
-              </div>
-              <div class="proj-visual proj-visual--art">
-                <img src="assets/img/projects/aws-securecloud.svg" alt="Attack Identification Tool architecture" loading="lazy">
-              </div>
-            </article>
-
-            </div><!-- /.proj-slides -->
-
-            <div class="proj-progress" aria-hidden="true">
-              <span class="proj-num mono">01 / 06</span>
-              <div class="proj-bar"><span></span></div>
             <article class="proj-slide" data-case-key="vigil">
               <div class="proj-text">
                 <p class="eyebrow">Computer Vision / Detection</p>
@@ -435,8 +429,68 @@
               </div>
             </article>
 
+            </div><!-- /.proj-slides -->
+
+            <div class="proj-progress" aria-hidden="true">
+              <span class="proj-num mono">01 / 06</span>
+              <div class="proj-bar"><span></span></div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="container more-projects">
+        <h3 class="more-title">More projects</h3>
+        <div class="more-grid">
+          <article class="more-card">
+            <p class="eyebrow">Source Code Security Audit</p>
+            <h4>Security Audit: Ironclad Rivet</h4>
+            <p>A static source review of an open-source desktop app for building AI agents. 15 findings, 3 of them critical: code injection, ReDoS and XSS, each with a proposed fix.</p>
+            <ul class="proj-tags"><li>TypeScript</li><li>AppSec</li><li>OWASP Top 10</li><li>CWE</li></ul>
+            <div class="proj-cta">
+              <button class="link-btn" type="button" data-case="rivet">Case study →</button>
+              <a class="link-btn" href="https://github.com/svemula17/security-audit-rivet" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </article>
+          <article class="more-card">
+            <p class="eyebrow">Cloud Security</p>
+            <h4>AWS Cloud Security Lab</h4>
+            <p>Security controls across the full cloud stack: hardened VPC and IAM in Terraform, OPA policy gates in CI, Falco runtime detection in Kubernetes, and SOC 2 and HIPAA control mappings.</p>
+            <ul class="proj-tags"><li>AWS</li><li>Terraform</li><li>OPA</li><li>Falco</li><li>Prowler</li></ul>
+            <div class="proj-cta">
+              <button class="link-btn" type="button" data-case="awslab">Case study →</button>
+            </div>
+          </article>
+          <article class="more-card">
+            <p class="eyebrow">Cloud Security</p>
+            <h4>Cloud Security &amp; Deception Platform</h4>
+            <p>CSPM that finds misconfigurations across AWS IAM, S3 and EC2, maps them to MITRE ATT&amp;CK and CIS Benchmarks, and uses honeypots to turn attacker reconnaissance into signal.</p>
+            <ul class="proj-tags"><li>Python</li><li>AWS</li><li>TensorFlow</li><li>Terraform</li></ul>
+            <div class="proj-cta">
+              <button class="link-btn" type="button" data-case="cloud">Case study →</button>
+              <a class="link-btn" href="https://github.com/saivarmadpr/Cloud_Security_Posture_-_Deception_Platform" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </article>
+          <article class="more-card">
+            <p class="eyebrow">Detection Engineering</p>
+            <h4>Attack Identification Tool</h4>
+            <p>A SIEM pipeline that validates and normalizes raw Suricata and Zeek logs, scores each event from 0 to 100, and triggers automated playbook responses.</p>
+            <ul class="proj-tags"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>WebSockets</li></ul>
+            <div class="proj-cta">
+              <button class="link-btn" type="button" data-case="attackid">Case study →</button>
+            </div>
+          </article>
+          <article class="more-card">
+            <p class="eyebrow">Privacy by Design</p>
+            <h4>Resume to Portfolio</h4>
+            <p>Turns a resume into a downloadable static website entirely in the browser. No backend, no upload and no LLM, so the resume never leaves your device.</p>
+            <ul class="proj-tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>pdf.js</li></ul>
+            <div class="proj-cta">
+              <button class="link-btn" type="button" data-case="resume2site">Case study →</button>
+              <a class="link-btn" href="https://svemula17.github.io/resume-to-portfolio/" target="_blank" rel="noreferrer">Live demo →</a>
+              <a class="link-btn" href="https://github.com/svemula17/resume-to-portfolio" target="_blank" rel="noreferrer">GitHub →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -859,7 +913,7 @@
   <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
   <!-- Swiper — recommendations carousel -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="script.js?v=42"></script>
+  <script src="script.js?v=43"></script>
   <script src="animations.js?v=4"></script>
   <script defer src="contrib-bg.js?v=4"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

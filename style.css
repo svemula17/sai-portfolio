@@ -2024,3 +2024,39 @@ html, body { overflow-anchor: none; }
   .scroll-progress { display: none; }
   .section-head h2::after, .proj-head h2::after { transition: none; width: 72px; }
 }
+
+/* ----- More projects: compact grid under the sticky slides ----- */
+.more-projects { padding-top: clamp(48px, 8vh, 80px); padding-bottom: clamp(64px, 10vh, 112px); }
+.more-title { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.02em; margin: 0 0 var(--sp-6); }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sp-6); }
+.more-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--bg-secondary, var(--surface));
+  transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.more-card:hover { border-color: var(--accent-2); box-shadow: var(--sh-2); }
+.more-card .eyebrow { margin: 0; }
+.more-card h4 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0; }
+.more-card > p:not(.eyebrow) { font-size: var(--fs-base); line-height: 1.6; color: var(--muted); margin: 0; }
+.more-card .proj-cta { flex-wrap: wrap; margin-top: auto; padding-top: var(--sp-3); }
+
+/* phones and tablets: keep slide text off the screen edge */
+@media (max-width: 899px) {
+  .proj-stage-inner { padding-left: var(--sp-5); padding-right: var(--sp-5); }
+}
+/* short laptop screens: tighten slides so text clears the progress strip */
+@media (min-width: 900px) and (max-height: 820px) {
+  .proj-stage-inner { padding-top: 20px; padding-bottom: 16px; gap: 16px; }
+  .proj-head .eyebrow { display: none; }
+  .proj-text { gap: 10px; }
+  .proj-text h3 { font-size: 24px; }
+  .proj-text > p { font-size: 14px; line-height: 1.5; max-width: 60ch; }
+  .proj-text .proj-cta { margin-top: 0; }
+  .proj-tags { gap: 6px; }
+  .proj-tags li { font-size: 11px; padding: 2px 8px; }
+}

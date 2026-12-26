@@ -306,6 +306,46 @@
 
   /* ----- Case-study modal ----- */
   const caseStudies = {
+    attest: {
+      title: "Attest: Continuous Compliance with a Governed AI Agent",
+      problem: "Compliance evidence goes stale between audits, the same gap is tracked separately for every framework, and letting an AI answer customer questionnaires risks invented answers or prompt injection from vendor documents.",
+      built: "A control plane with one control catalog mapped to SOC 2, ISO/IEC 27001 and HIPAA. Collectors for sources such as AWS, Okta, GitHub and BambooHR feed an append-only, SHA-256 hash-chained evidence store, and every control has a freshness SLA. The agent layer runs behind six guardrails written in code: untrusted-document isolation, required citations, an egress classification gate, a tool allowlist, a step limit and requester-scoped identity. Drafts are approved and HMAC-signed by a named person.",
+      tools: "Python, Postgres, OpenID Connect, MCP, Docker, GitHub Actions, AWS S3 Object Lock.",
+      outcome: "One remediation closes a gap in every framework it affects, tampering with a single record breaks the chain visibly, and nothing reaches a customer or auditor without a named approver. The guardrails are covered by tests, and the repository gates its own builds.",
+      link: "https://github.com/svemula17/attest"
+    },
+    range: {
+      title: "Prompt Injection Range",
+      problem: "Prompt injection and agent tool misuse are easy to read about and hard to understand until you have broken a defence yourself.",
+      built: "A Flutter web app on a Serverpod backend. Each of eight levels is an LLM agent protected by one defence: delimiters, an instruction hierarchy, an input filter, an output filter, a scoped file reader, or a full toolset under a strict policy. Replies stream in token by token, and a server-side judge decides whether the secret or a tool was abused. System prompts and secrets never exist in the client code.",
+      tools: "Serverpod 4, Flutter web, Dart, Postgres, OpenRouter, OWASP Top 10 for LLM Applications, MITRE ATLAS.",
+      outcome: "Every verdict carries a reason, so players learn why a defence failed. All secrets are synthetic training tokens and every tool is a mock that executes nothing.",
+      link: ""
+    },
+    rivet: {
+      title: "Security Audit: Ironclad Rivet",
+      problem: "Desktop tools for building AI agents hold API keys and run user-supplied code, so a flaw in the app can expose credentials or execute code.",
+      built: "A static security review of the public Rivet repository: searching for dangerous patterns, tracing API keys and user input through the code, and writing a proposed fix with example code for the findings.",
+      tools: "TypeScript, manual code review, data flow tracing, OWASP Top 10, CWE.",
+      outcome: "15 findings: 3 critical (code injection, ReDoS, XSS), 4 high, 5 medium and 3 low, documented in a full report and a prioritized summary. Findings are based on static analysis of the public code.",
+      link: "https://github.com/svemula17/security-audit-rivet"
+    },
+    awslab: {
+      title: "AWS Cloud Security Lab",
+      problem: "Cloud security tools and frameworks are often discussed in theory, but rarely shown working together end to end.",
+      built: "Terraform modules for a multi-AZ VPC, least-privilege IAM with permission boundaries, KMS-encrypted S3 and CloudTrail alarms. A Kubernetes workload runs under Pod Security Standards and network policies with Falco runtime detection. GitHub Actions runs linting, tests, Trivy scans and OPA policy checks.",
+      tools: "AWS, Terraform, Docker, Kubernetes (Kind), OPA/Conftest, Trivy, Falco, Prowler, GitHub Actions.",
+      outcome: "A lab covering 11 security skill areas, with SOC 2 and HIPAA control mappings. It is built on the AWS free tier and can be created and destroyed on demand.",
+      link: ""
+    },
+    resume2site: {
+      title: "Resume to Portfolio",
+      problem: "Most resume-to-website tools upload your personal details to a server or an LLM, then lock the result to their hosting.",
+      built: "A browser-only app that extracts text from a PDF or DOCX, works out the reading order, parses it with rule-based scoring, and flags low-confidence fields in a review form before generating the site.",
+      tools: "TypeScript, React, Vite, pdf.js, Mammoth, Zod, Vitest.",
+      outcome: "The resume never leaves the device, there are no runtime network requests, and the user downloads and owns the finished code.",
+      link: "https://github.com/svemula17/resume-to-portfolio"
+    },
     sentry: {
       title: "SENTRY — Self-Learning Security Camera Agent",
       problem: "Smart doorbells fire ~40 alerts a day — all mailman and leaves — so users disable notifications and miss the one that mattered. Cloud face recognition is also legally blocked in Illinois, Texas, and the EU (BIPA/GDPR). SENTRY solves both: it learns what's worth an alert, entirely on-device.",
@@ -317,7 +357,7 @@
     siem: {
       title: "Smart SIEM Risk Engine",
       problem: "SOC teams are overwhelmed by high-volume IDS/IPS alerts that aren't normalized, scored, or prioritized — leading to alert fatigue and missed threats.",
-      built: "An automated SIEM solution for security monitoring, log analysis, and threat detection. Features a machine learning-based risk scoring engine (Random Forest) for threat classification and alert prioritization, with incident response automation, detection engineering, real-time dashboards, GeoIP visualization, and alert notifications.",
+      built: "An automated SIEM solution for security monitoring, log analysis, and threat detection. Features a heuristic risk scoring engine backed by an Isolation Forest anomaly model for alert prioritization, with incident response automation, detection engineering, real-time dashboards, GeoIP visualization, and alert notifications.",
       tools: "Python, FastAPI, WebSockets, SQLite, SQLAlchemy, Pydantic, scikit-learn, MITRE ATT&CK.",
       outcome: "Reduced SOC alert fatigue with intelligent risk scoring, automated triage, and a real-time analyst dashboard with downloadable incident reports.",
       link: "https://github.com/svemula17/smart-siem-risk-engine"
@@ -352,7 +392,7 @@
       built: "A SIEM pipeline that ingests raw threat datasets (ISCX, Zeek IoT), validates them through strict Pydantic schemas, normalizes across different log formats, and applies multi-dimensional heuristic risk scoring (severity, exploitability, CVE matching, target analysis) to produce a 0–100 risk score. Automated playbook responses block critical IPs, flag medium threats, and archive low-risk events. Results stream to a glassmorphism dashboard via WebSockets.",
       tools: "Python, FastAPI, SQLite, Pydantic, WebSockets, HTML/CSS/JS (glassmorphism UI).",
       outcome: "An automated, intelligent filter that replaces Tier 1 triage — only escalating verified, high-confidence threats to human analysts via a real-time command-center dashboard.",
-      link: "https://github.com/svemula17/attack_identification_tool"
+      link: ""
     }
   };
 
